@@ -27,7 +27,9 @@ def encode_hex(text: str) -> str:
 def decode_hex(value: str) -> str:
     """Decode hexadecimal bytes as UTF-8 text."""
     compact = re.sub(r"[\s:-]", "", value)
-    if not compact or len(compact) % 2 or not re.fullmatch(r"[0-9A-Fa-f]+", compact):
+    if not compact:
+        return ""
+    if len(compact) % 2 or not re.fullmatch(r"[0-9A-Fa-f]+", compact):
         raise ValueError("Enter an even number of hexadecimal digits.")
     try:
         return bytes.fromhex(compact).decode("utf-8")
